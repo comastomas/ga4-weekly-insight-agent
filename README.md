@@ -1,5 +1,7 @@
 # GA4 Weekly Insight Agent
 
+[![Weekly GA4 insight report](https://github.com/comastomas/ga4-weekly-insight-agent/actions/workflows/weekly-report.yml/badge.svg)](https://github.com/comastomas/ga4-weekly-insight-agent/actions/workflows/weekly-report.yml)
+
 Tyzdenny report pre poplatkomer.sk (a buducich SMB klientov): GA4 data ->
 Python vypocty -> Claude API narativ + jedno konkretne odporucanie.
 
