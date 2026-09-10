@@ -1,0 +1,41 @@
+name: Weekly GA4 insight report
+
+on:
+  schedule:
+    # Kazdy pondelok 7:00 UTC = 9:00 Europe/Bratislava (letny cas, UTC+2).
+    # V zime (UTC+1) to vyjde 8:00 lokalne - pre tyzdenny report v pohode.
+    - cron: "0 7 * * 1"
+  workflow_dispatch: {}  # manualne spustenie z GitHub Actions tabu (testovanie)
+
+jobs:
+  weekly-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Write GA4 service account key from secret
+        run: echo "$GOOGLE_SERVICE_ACCOUNT_JSON" > service-account-key.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+
+      - name: Run weekly insight agent
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GOOGLE_APPLICATION_CREDENTIALS: ./service-account-key.json
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          REPORT_RECIPIENT_EMAIL: ${{ secrets.REPORT_RECIPIENT_EMAIL }}
+          SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
+        run: python ga4_weekly_insight_agent.py
