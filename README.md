@@ -1,6 +1,11 @@
-# GA4 Weekly Insight Agent
+# Weekly Insight Agent
 
-[![Weekly GA4 insight report](https://github.com/comastomas/ga4-weekly-insight-agent/actions/workflows/weekly-report.yml/badge.svg)](https://github.com/comastomas/ga4-weekly-insight-agent/actions/workflows/weekly-report.yml)
+[![Weekly insight report](https://github.com/comastomas/ga4-weekly-insight-agent/actions/workflows/weekly-report.yml/badge.svg)](https://github.com/comastomas/ga4-weekly-insight-agent/actions/workflows/weekly-report.yml)
+
+> **Dec 2026:** zdroje dat su teraz zamenitelne - Google Search Console,
+> Cloudflare Web Analytics (bez cookies), Cloudflare Analytics Engine (kliky
+> na `/go/<id>`) a volitelne GA4. Spustenie: `python weekly_insight_agent.py`
+> (`--no-email` pre test). Model LLM sa da zmenit cez `ANTHROPIC_MODEL`.
 
 Tyzdenny report pre poplatkomer.sk (a buducich SMB klientov): GA4 data ->
 Python vypocty -> Claude API narativ + jedno konkretne odporucanie.

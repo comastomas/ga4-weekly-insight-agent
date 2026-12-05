@@ -1,4 +1,4 @@
-name: Weekly GA4 insight report
+name: Weekly insight report
 
 on:
   schedule:
@@ -22,14 +22,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Write GA4 service account key from secret
+      - name: Write Google service account key from secret
         run: echo "$GOOGLE_SERVICE_ACCOUNT_JSON" > service-account-key.json
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
 
       - name: Run weekly insight agent
         env:
-          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          # GA4 je volitelny zdroj - pre poplatkomer.sk sa nepouziva (web nema GA4).
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GSC_SITE_URL: sc-domain:poplatkomer.sk
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_WEB_ANALYTICS_SITE_TAG: ${{ secrets.CF_WEB_ANALYTICS_SITE_TAG }}
+          CF_CLICKS_DATASET: poplatkomer_clicks
           GOOGLE_APPLICATION_CREDENTIALS: ./service-account-key.json
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -38,4 +44,4 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           REPORT_RECIPIENT_EMAIL: ${{ secrets.REPORT_RECIPIENT_EMAIL }}
           SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
-        run: python ga4_weekly_insight_agent.py
+        run: python weekly_insight_agent.py
