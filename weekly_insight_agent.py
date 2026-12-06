@@ -412,10 +412,13 @@ def generate_narrative(prompt: str) -> str:
     model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
     try:
         response = anthropic.Anthropic(api_key=api_key).messages.create(
-            model=model, max_tokens=800, messages=[{"role": "user", "content": prompt}]
+            model=model, max_tokens=4000, messages=[{"role": "user", "content": prompt}]
         )
         texts = [b.text for b in response.content if getattr(b, "type", "") == "text"]
-        return "\n".join(texts).strip() or "[LLM nevratil text.]"
+        text = "\n".join(texts).strip() or "[LLM nevratil text.]"
+        if getattr(response, "stop_reason", "") == "max_tokens":
+            text += "\n[Narativ bol skrateny limitom tokenov.]"
+        return text
     except Exception as exc:  # report s cislami ma odist aj bez narativu
         return f"[LLM narativ zlyhal ({model}): {exc}. Cisla nizsie su platne.]"
 
